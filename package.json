@@ -1,0 +1,35 @@
+{
+    "name": "code-bundle-builder",
+    "version": "1.0.0",
+    "description": "CLI tool to split a list of text files (source code, configs, logs) into LLM-friendly bundles with size limits, preserving order and generating manifest",
+    "type": "module",
+    "bin": {
+        "code-bundle-builder": "index.js"
+    },
+    "files": [
+        "index.js",
+        "lib"
+    ],
+    "keywords": [
+        "code-bundle",
+        "llm-context",
+        "file-splitter",
+        "cli",
+        "text-bundler"
+    ],
+    "scripts": {
+        "start": "node index.js"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/supercat1337/code-bundle-builder.git"
+    },
+    "engines": {
+        "node": ">=18.0.0"
+    },
+    "author": "Albert Bazaleev",
+    "license": "MIT",
+    "dependencies": {
+        "minimist": "^1.2.8"
+    }
+}

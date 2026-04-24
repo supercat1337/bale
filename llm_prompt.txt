@@ -1,0 +1,16 @@
+I will send you one or more bundle files containing source code or text.  
+Each bundle is a plain text file with multiple original files concatenated in a specific order.
+
+**Format rules:**
+- Each file begins with `===== BEGIN FILE: <relative_path> =====`  
+- Ends with `===== END FILE =====` (or `===== END PART =====` for a file split into parts).
+- If a file is split into parts, they appear sequentially (possibly across multiple bundles) and are marked with `(part X/Y)` in the BEGIN line. The final part uses `===== END FILE =====`.
+
+**How to interpret:**
+- The order of files/blocks inside the bundles is the exact execution or inclusion order (important for understanding dependencies).
+- Treat consecutive parts of the same file as a single, continuous file.
+- The manifest file (if provided) explains which file is in which bundle.
+
+**Goal:** You are going to analyse this codebase. Use the order to understand the flow of execution. If a file is split, mentally merge the parts.
+
+Now I will provide the manifest first (if present), then the bundle files in order.
