@@ -22,18 +22,18 @@ This tool solves both by:
 
 ## Features
 
-✅ **Preserves order** – files are concatenated exactly in the order given.
-✅ **Size‑aware** – each bundle stays under a user‑defined limit (`b`, `kb`, `mb`).
-✅ **Handles huge files** – a single file larger than the limit is split across bundles with numbered parts `(part N/M)`.
-✅ **Markers for LLM** – `===== BEGIN FILE: path =====` / `===== END FILE =====` and `===== END PART =====` for splits.
-✅ **Zero‑padded names** – `file_list_bundle_01.txt`, `file_list_bundle_02.txt`, … sort correctly in any file manager.
-✅ **Multiple lists coexist** – each `--list` writes files prefixed with the list basename, so several runs share one `--output-dir` without overwriting each other.
-✅ **Manifest for the LLM** – `README_<list>.md` by default, or `manifest_<list>.json` with `--manifest-format json|both`.
-✅ **Diagnostics for the developer** – `meta_<list>.json` records sizes, estimated tokens, per‑bundle fill %, warnings, and tool version. Not meant to be attached to the chat.
-✅ **Token estimates** – approximate per‑file and per‑bundle token counts (configurable `--token-ratio`).
-✅ **Safe re‑runs** – `--clean` removes only tool‑generated files for the current list; `--dry-run` shows the plan without touching disk.
-✅ **Strict mode** – fail on missing, unreadable, or binary files; otherwise skip them with a warning.
-✅ **Lightweight** – only `minimist` as dependency.
+- ✅ **Preserves order** – files are concatenated exactly in the order given.
+- ✅ **Size‑aware** – each bundle stays under a user‑defined limit (`b`, `kb`, `mb`).
+- ✅ **Handles huge files** – a single file larger than the limit is split across bundles with numbered parts `(part N/M)`.
+- ✅ **Markers for LLM** – `===== BEGIN FILE: path =====` / `===== END FILE =====` and `===== END PART =====` for splits.
+- ✅ **Zero‑padded names** – `file_list_bundle_01.txt`, `file_list_bundle_02.txt`, … sort correctly in any file manager.
+- ✅ **Multiple lists coexist** – each `--list` writes files prefixed with the list basename, so several runs share one `--output-dir` without overwriting each other.
+- ✅ **Manifest for the LLM** – `README_<list>.md` by default, or `manifest_<list>.json` with `--manifest-format json|both`.
+- ✅ **Diagnostics for the developer** – `meta_<list>.json` records sizes, estimated tokens, per‑bundle fill %, warnings, and tool version. Not meant to be attached to the chat.
+- ✅ **Token estimates** – approximate per‑file and per‑bundle token counts (configurable `--token-ratio`).
+- ✅ **Safe re‑runs** – `--clean` removes only tool‑generated files for the current list; `--dry-run` shows the plan without touching disk.
+- ✅ **Strict mode** – fail on missing, unreadable, or binary files; otherwise skip them with a warning.
+- ✅ **Lightweight** – only `minimist` as dependency.
 
 ---
 
