@@ -1,6 +1,6 @@
 {
     "name": "code-bundle-builder",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "CLI tool to split a list of text files (source code, configs, logs) into LLM-friendly bundles with size limits, preserving order and generating manifest",
     "type": "module",
     "bin": {
@@ -18,7 +18,8 @@
         "text-bundler"
     ],
     "scripts": {
-        "start": "node index.js"
+        "start": "node index.js",
+        "test": "node --test test/smoke.test.mjs"
     },
     "repository": {
         "type": "git",
@@ -31,5 +32,8 @@
     "license": "MIT",
     "dependencies": {
         "minimist": "^1.2.8"
+    },
+    "devDependencies": {
+        "eslint-plugin-jsdoc": "^63.3.3"
     }
 }
