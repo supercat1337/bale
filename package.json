@@ -1,39 +1,44 @@
 {
-    "name": "code-bundle-builder",
-    "version": "1.1.0",
-    "description": "CLI tool to split a list of text files (source code, configs, logs) into LLM-friendly bundles with size limits, preserving order and generating manifest",
+    "name": "@supercat1337/bale",
+    "version": "2.0.0",
+    "description": "CLI to split a list of text files (source code, configs, logs) into LLM-friendly bundles with size limits, preserving order and generating a manifest.",
     "type": "module",
     "bin": {
-        "code-bundle-builder": "index.js"
+        "bale": "./index.js",
+        "cbb": "./index.js"
     },
     "files": [
         "index.js",
-        "lib"
-    ],
-    "keywords": [
-        "code-bundle",
-        "llm-context",
-        "file-splitter",
-        "cli",
-        "text-bundler"
+        "lib/",
+        "README.md"
     ],
     "scripts": {
-        "start": "node index.js",
-        "test": "node --test test/smoke.test.mjs"
-    },
-    "repository": {
-        "type": "git",
-        "url": "git+https://github.com/supercat1337/code-bundle-builder.git"
+        "test": "node --test"
     },
     "engines": {
         "node": ">=18.0.0"
     },
+    "keywords": [
+        "llm",
+        "context",
+        "bundle",
+        "cli",
+        "code",
+        "chatgpt",
+        "claude",
+        "gemini"
+    ],
     "author": "Albert Bazaleev",
     "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/supercat1337/bale.git"
+    },
+    "bugs": {
+        "url": "https://github.com/supercat1337/bale/issues"
+    },
+    "homepage": "https://github.com/supercat1337/bale#readme",
     "dependencies": {
         "minimist": "^1.2.8"
-    },
-    "devDependencies": {
-        "eslint-plugin-jsdoc": "^63.3.3"
     }
 }

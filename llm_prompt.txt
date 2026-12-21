@@ -1,16 +1,23 @@
-I will send you one or more bundle files containing source code or text.  
+I will send you one or more bundle files containing source code or text.
 Each bundle is a plain text file with multiple original files concatenated in a specific order.
 
 **Format rules:**
-- Each file begins with `===== BEGIN FILE: <relative_path> =====`  
-- Ends with `===== END FILE =====` (or `===== END PART =====` for a file split into parts).
-- If a file is split into parts, they appear sequentially (possibly across multiple bundles) and are marked with `(part X/Y)` in the BEGIN line. The final part uses `===== END FILE =====`.
+- Each entry begins with `===== BEGIN FILE: <relative_path> =====`.
+  For a file split into parts, the line is `===== BEGIN FILE: <relative_path> (part X/Y) =====`.
+- A whole file ends with `===== END FILE =====`.
+- A split file's non-final parts end with `===== END PART =====`; its final part ends with `===== END FILE =====`.
+- Parts of the same file appear sequentially (possibly across multiple bundles).
+- Markers are delimiters, not part of the file content. Every END marker starts on its own line.
 
 **How to interpret:**
-- The order of files/blocks inside the bundles is the exact execution or inclusion order (important for understanding dependencies).
-- Treat consecutive parts of the same file as a single, continuous file.
-- The manifest file (if provided) explains which file is in which bundle.
+- The order of entries inside the bundles is the order of the original list (typically execution or inclusion order); use it to understand dependencies and flow.
+- Reconstruct a split file by concatenating its part contents exactly as-is — do not add or remove characters. Parts are byte chunks and may split in the middle of a line or token.
+- File paths are relative to the project root and use `/`.
+- The manifest (`_README.md` and/or `manifest.json`) maps each file/part to its bundle. It is not source code — use it only as a map. If `meta.json` is present, ignore it: it is developer diagnostics.
+- If a source file itself contains marker-like lines, the manifest mapping is authoritative.
+- Some listed files may be absent if they were missing or binary; the manifest reflects only what was included.
+- If the manifest's "How to Read" section is present, it is consistent with these rules.
 
-**Goal:** You are going to analyse this codebase. Use the order to understand the flow of execution. If a file is split, mentally merge the parts.
+**Goal:** help the user analyse the provided files/codebase. Use the order to understand the flow of execution. Reconstruct split files before analysing them.
 
-Now I will provide the manifest first (if present), then the bundle files in order.
+I will attach the manifest first (`_README.md` and/or `manifest.json`), then the bundle files (`bundle_01.txt`, `bundle_02.txt`, …) in order. Ignore `meta.json` if present.

@@ -6,6 +6,7 @@ import { parseArgs } from './lib/cli.js';
 import { buildBundles } from './lib/bundler.js';
 import { showHelp } from './lib/help.js';
 import { getError } from './lib/errors.js';
+import { TOOL_VERSION } from './lib/constants.js';
 
 /**
  * CLI entry point.
@@ -14,11 +15,15 @@ import { getError } from './lib/errors.js';
 async function main() {
     try {
         const args = parseArgs(process.argv.slice(2));
-        if ('help' in args && args.help) {
+        if (args.kind === 'help') {
             showHelp();
             return;
         }
-        await buildBundles(/** @type {import('./lib/cli.js').BuildOptions} */ (args));
+        if (args.kind === 'version') {
+            console.log(TOOL_VERSION);
+            return;
+        }
+        await buildBundles(args);
     } catch (err) {
         const error = getError(err);
         console.error(`\n❌ Error: ${error.message}`);
